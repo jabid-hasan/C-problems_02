@@ -1,0 +1,95 @@
+
+#include <iostream>
+using namespace std;
+
+// Base Class
+class Person
+{
+protected:
+    int id;
+    string name;
+
+public:
+    Person(int i, string n)
+    {
+        id = i;
+        name = n;
+    }
+
+    virtual void displayInfo()
+    {
+        cout << "ID: " << id << endl;
+        cout << "Name: " << name << endl;
+    }
+};
+
+// Without Virtual Inheritance
+class Student : public Person
+{
+public:
+    Student() : Person(101, "Prottay")
+    {
+    }
+};
+
+class Employee : public Person
+{
+public:
+    Employee() : Person(101, "Prottay")
+    {
+    }
+};
+
+class ResearchAssistant : public Student, public Employee
+{
+};
+
+// Virtual Inheritance
+class VStudent : virtual public Person
+{
+public:
+    VStudent() : Person(101, "Prottay")
+    {
+    }
+};
+
+class VEmployee : virtual public Person
+{
+public:
+    VEmployee() : Person(101, "Prottay")
+    {
+    }
+};
+
+class VResearchAssistant : public VStudent, public VEmployee
+{
+public:
+    VResearchAssistant() : Person(101, "Prottay")
+    {
+    }
+
+    void displayInfo() override
+    {
+        cout << "Research Assistant Information" << endl;
+        Person::displayInfo();
+    }
+};
+
+int main()
+{
+    cout << "Without Virtual Inheritance:" << endl;
+
+    ResearchAssistant r1;
+
+    // r1.id is ambiguous because two Person copies exist.
+    // r1.Student::id and r1.Employee::id are separate.
+
+    cout << "\nWith Virtual Inheritance:" << endl;
+
+    VResearchAssistant r2;
+
+    Person *ptr = &r2;
+    ptr->displayInfo();
+
+    return 0;
+}

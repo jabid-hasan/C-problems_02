@@ -1,0 +1,66 @@
+
+#include <iostream>
+using namespace std;
+
+class HospitalMember
+{
+protected:
+    int id;
+    string name;
+
+public:
+    HospitalMember(int i, string n)
+    {
+        id = i;
+        name = n;
+    }
+
+    virtual void displayRole()
+    {
+        cout << "Hospital Member" << endl;
+    }
+};
+
+class Doctor : virtual public HospitalMember
+{
+public:
+    Doctor() : HospitalMember(101, "Prottay")
+    {
+    }
+};
+
+class AdministrativeOfficer : virtual public HospitalMember
+{
+public:
+    AdministrativeOfficer() : HospitalMember(101, "Prottay")
+    {
+    }
+};
+
+class MedicalDirector : public Doctor,
+                        public AdministrativeOfficer
+{
+public:
+    MedicalDirector() : HospitalMember(101, "Prottay")
+    {
+    }
+
+    void displayRole() override
+    {
+        cout << "Medical Director Information" << endl;
+        cout << "ID: " << id << endl;
+        cout << "Name: " << name << endl;
+        cout << "Role: Medical Director" << endl;
+    }
+};
+
+int main()
+{
+    MedicalDirector obj;
+
+    HospitalMember *ptr = &obj;
+
+    ptr->displayRole();
+
+    return 0;
+}
